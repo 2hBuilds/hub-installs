@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-11-30T13:32:27Z",
+ "checkedAt": "2026-11-30T23:36:21Z",
  "version": "1.13.8",
  "versionSince": "2026-11-23T22:52:06Z",
  "plugins": [
@@ -71,6 +71,16 @@
    "status": "ok",
    "reason": null,
    "since": "2026-11-10T20:57:44Z",
+   "warning": null
+  },
+  {
+   "slug": "npc-chat-text",
+   "name": "2h NPC Chat Text",
+   "author": "2hBuilds",
+   "version": "1.0.0",
+   "status": "ok",
+   "reason": null,
+   "since": "2026-11-30T23:36:21Z",
    "warning": null
   },
   {
