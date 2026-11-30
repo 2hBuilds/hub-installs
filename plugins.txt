@@ -3,7 +3,7 @@
 # slug on a new line - nothing else is needed. Anything after a # is ignored.
 bank-portfolio-tracker
 chat-hover-info
-why-lag
+# why-lag  (paused 2026-11-30: disabled on the Plugin Hub by RuneLite; remove the # to chart it again)
 chat-mentions
 gp-per-xp
 ca-boss-checklist
