@@ -11,3 +11,4 @@ inventory-quick-check
 timed-tiles
 crowd-alarm
 chatbox-controller
+npc-chat-text
