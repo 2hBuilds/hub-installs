@@ -1,7 +1,7 @@
 {
- "checkedAt": "2026-11-30T23:36:21Z",
- "version": "1.13.8",
- "versionSince": "2026-11-23T22:52:06Z",
+ "checkedAt": "2026-12-01T12:07:39Z",
+ "version": "1.13.9",
+ "versionSince": "2026-12-01T12:07:39Z",
  "plugins": [
   {
    "slug": "bank-portfolio-tracker",
@@ -99,7 +99,7 @@
    "author": "2hBuilds",
    "version": "1.0.1",
    "status": "missing",
-   "reason": "not in the Plugin Hub manifest for RuneLite 1.13.8",
+   "reason": "not in the Plugin Hub manifest for RuneLite 1.13.9",
    "since": "2026-11-28T10:46:11Z",
    "warning": null
   }
