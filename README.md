@@ -70,6 +70,10 @@ anyone can write, so it is not enough on its own; the check looks the entry up o
 the plugin first appears. If a plugin you expect is not watched, the run's log in the
 Actions tab carries a warning saying why, and so does an owner with no plugin at all.
 
+To silence one plugin, put its slug in `quiet.txt`: it is still watched and every change is
+still logged in `data/health-log.csv`, but going down opens no issue and the page does not
+show it. Take the line out to hear about it again.
+
 Each watched plugin has one of four statuses:
 
 - **ok** - on the Hub with a jar; players can install it.

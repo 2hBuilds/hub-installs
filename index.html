@@ -510,7 +510,8 @@ async function loadHealth() {
 		const r = await fetch("data/health.json", { cache: "no-cache" });
 		if (!r.ok) return;
 		const health = await r.json();
-		const plugins = (Array.isArray(health.plugins) ? health.plugins : []).filter(p => p && typeof p.slug === "string");
+		// a plugin in quiet.txt (carried as quiet: true) is not shown
+		const plugins = (Array.isArray(health.plugins) ? health.plugins : []).filter(p => p && typeof p.slug === "string" && p.quiet !== true);
 		const checked = localTime(health.checkedAt);
 		const stale = !(Date.now() - Date.parse(health.checkedAt) <= STALE_MS);
 		const when = `RuneLite ${String(health.version)} - checked ${checked || "at an unknown time"}`;

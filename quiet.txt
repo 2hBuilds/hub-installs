@@ -1,0 +1,4 @@
+# Plugins whose Plugin Hub alerts are switched off, one slug per line: still watched and
+# logged in data/health-log.csv, but going down opens no issue and the page does not show
+# it. Anything after a # is ignored.
+why-lag  # disabled by RuneLite 2026-11-27; the user will notice its return (2026-12-01)

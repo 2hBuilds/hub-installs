@@ -602,6 +602,31 @@ class GraceTest(unittest.TestCase):
         self.assertFalse(check_health.has_waited(None, T0))
 
 
+class QuietTest(unittest.TestCase):
+    """A slug in quiet.txt is still watched and logged, but going down opens no issue."""
+
+    def at_clock(self, hour, minute):
+        return datetime.datetime(2026, 9, 28, hour, minute, tzinfo=datetime.timezone.utc)
+
+    def test_a_quiet_plugin_goes_missing_without_an_alert(self):
+        root = make_root()
+        with open(os.path.join(root, "quiet.txt"), "w", encoding="utf-8") as f:
+            f.write("# no alerts\n%s  # disabled for now\n" % SLUG)
+        hub = Hub(body=manifest([entry()], [SLUG]))
+        check(root, hub, self.at_clock(1, 37))
+        self.assertTrue(plugin(root)["quiet"])
+        hub.body = manifest([], [])
+        check(root, hub, self.at_clock(2, 37))
+        _, actions, _, _ = check(root, hub, self.at_clock(3, 37))
+        self.assertEqual((plugin(root)["status"], actions), ("missing", []))
+        self.assertIn([SLUG, "pending", "missing"], [row[1:4] for row in log(root)])   # still logged
+
+    def test_without_quiet_txt_nothing_is_quiet(self):
+        root = make_root()
+        check(root, Hub(body=manifest([entry()], [SLUG])), self.at_clock(1, 37))
+        self.assertNotIn("quiet", plugin(root))
+
+
 class TrustTest(unittest.TestCase):
     """The manifest's author field is free text; a plugin joins only when its plugin-hub entry is ours."""
 

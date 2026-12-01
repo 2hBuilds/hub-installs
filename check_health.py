@@ -9,6 +9,9 @@ plugin a previous run watched that has since left the manifest. The author field
 text anyone can write, so a plugin joins only once its runelite/plugin-hub entry is seen
 to point at a github.com/<owner>/ repository of an owner in owners.txt. State is kept in
 data/health.json and every status change is appended to data/health-log.csv.
+
+A slug in quiet.txt is still watched and logged, but going down opens no issue and the page
+does not show it (its record carries "quiet": true).
 """
 import argparse
 import csv
@@ -262,7 +265,7 @@ def candidates(display, owners):
     return [slug for slug, entry in display.items() if owner_of(entry.get("author"), owners)]
 
 
-def evaluate(prev, display, jars, version, owners, now, confirmed):
+def evaluate(prev, display, jars, version, owners, now, confirmed, quiet=()):
     """Compare this manifest with the previous state; nothing here touches the disk.
 
     confirmed holds the slugs not watched before whose plugin-hub entry was seen this run to
@@ -309,13 +312,15 @@ def evaluate(prev, display, jars, version, owners, now, confirmed):
             "status": status, "reason": reason, "since": old["since"] if old and was == status and old.get("since") else stamp,
             "warning": warning,
         }
+        if slug in quiet:
+            record["quiet"] = True
         plugins.append(record)
         if was != status:
             rows.append([stamp, slug, was or "", status, reason or "version %s" % plugin_version])
             parts.append("%s %s" % (slug, "joined (%s)" % status if old is None else "%s -> %s" % (was, status)))
         elif old and old.get("version") != plugin_version:
             parts.append("%s %s -> %s" % (slug, safe_version(old.get("version")), safe_version(plugin_version)))
-        if status in ALARMED and was not in ALARMED:
+        if status in ALARMED and was not in ALARMED and slug not in quiet:
             actions.append(open_action(record, entry, version, owners))
         elif status == "ok" and was in ALARMED:
             actions.append(close_action(record, version, stamp))
@@ -591,7 +596,9 @@ def run(root=ROOT, fetch=None, fetch_manifest=None, now=None, fetch_file=None):
         return None
     display, jars = parse_manifest(body)
     before = {p["slug"] for p in (prev or {}).get("plugins", [])}
-    outcome = evaluate(prev, display, jars, version, owners, now, confirm(display, owners, before, fetch_file))
+    quiet_path = os.path.join(root, "quiet.txt")
+    quiet = set(read_tracked(quiet_path)) if os.path.exists(quiet_path) else set()
+    outcome = evaluate(prev, display, jars, version, owners, now, confirm(display, owners, before, fetch_file), quiet)
     for warning in outcome.warnings:
         print("::warning::%s" % warning)
     append_log(os.path.join(data_dir, "health-log.csv"), outcome.rows)

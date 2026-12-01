@@ -101,7 +101,8 @@
    "status": "missing",
    "reason": "not in the Plugin Hub manifest for RuneLite 1.13.9",
    "since": "2026-11-28T10:46:11Z",
-   "warning": null
+   "warning": null,
+   "quiet": true
   }
  ]
 }
