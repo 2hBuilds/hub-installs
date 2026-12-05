@@ -12,3 +12,4 @@ timed-tiles
 crowd-alarm
 chatbox-controller
 npc-chat-text
+sailing-shipwright
