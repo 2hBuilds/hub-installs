@@ -1,8 +1,8 @@
 """Fetch RuneLite Plugin Hub install counts and append them to the history in data/.
 
 Run: python fetch_installs.py            (the daily reading: installs.csv, all/, latest.json)
-     python fetch_installs.py --hourly   (the hourly reading: hourly.csv; from 12:00 UTC it also
-                                          records the day when the daily job has not yet)
+     python fetch_installs.py --hourly   (the hourly reading: hourly.csv; it also records the day
+                                          when the daily job has not yet)
 """
 import argparse
 import csv
@@ -22,9 +22,6 @@ HOURLY_HEADER = ["time", "plugin", "installs"]
 # two days of hourly rows: the page needs the one nearest to 24 hours back, and a few late
 # or missed runs still leave one there
 HOURLY_KEEP = datetime.timedelta(hours=48)
-# from this hour (UTC) an hourly reading records the day when the daily job has not: the daily job is
-# scheduled for 03:15 UTC and GitHub has started it by about 10:00 UTC, so later than that it was skipped
-CATCH_UP_FROM_HOUR = 12
 
 
 class FetchError(Exception):
@@ -180,10 +177,10 @@ def write_daily(data_dir, date, version, counts, tracked):
 def record_hour(root=ROOT, fetch=None, now=None):
     """The hourly reading: the tracked plugins' counts into data/hourly.csv.
 
-    The catch-up: from CATCH_UP_FROM_HOUR (UTC) on, when the daily job has not recorded today yet, this
-    reading also records the day. GitHub starts scheduled runs late and now and then not at all; the daily
-    job normally lands by 10:00 UTC, so on an ordinary day this never fires, and a daily run that comes
-    later the same day replaces the caught-up rows.
+    The catch-up: when the daily job has not recorded today (UTC) yet, this reading also records the day.
+    GitHub starts scheduled runs hours late and now and then not at all (Dec 2 2026 was lost when the
+    daily run started at 02:08 UTC the next day), so whichever run comes first in a day records it, and a
+    daily run later the same day replaces the caught-up rows.
     """
     fetch = fetch or fetch_json
     now = (now or datetime.datetime.now(datetime.timezone.utc)).replace(microsecond=0)
@@ -194,7 +191,7 @@ def record_hour(root=ROOT, fetch=None, now=None):
     update_hourly(data_dir, now, tracked, counts)
     print("%s: client %s" % (now.strftime("%Y-%m-%dT%H:%M:%SZ"), version))
     today = now.date().isoformat()
-    if now.hour >= CATCH_UP_FROM_HOUR and recorded_day(data_dir) != today:
+    if recorded_day(data_dir) != today:
         write_daily(data_dir, today, version, counts, tracked)
         print("  caught up: no daily recording for %s yet, so this reading records the day" % today)
     for slug in tracked:

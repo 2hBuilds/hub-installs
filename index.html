@@ -273,25 +273,39 @@ function renderCards(series, hourly, slugs, lastDate, latest, current) {
 
 let chart;
 
+// how many days in a row have no reading, counting from a missing day at index i
+function missingRun(data, i) {
+	let a = i, b = i;
+	while (a >= 0 && data[a] === null) a--;
+	while (b < data.length && data[b] === null) b++;
+	return b - a - 1;
+}
+
 function renderChart(series, slugs, firstDate, lastDate, days) {
 	const start = days ? Math.max(toTime(firstDate), toTime(lastDate) - (days - 1) * DAY) : toTime(firstDate);
 	const labels = [];
 	for (let t = start; t <= toTime(lastDate); t += DAY) labels.push(toDate(t));
 	const dense = labels.length <= 60;
-	const datasets = slugs.map((slug, i) => ({
-		label: slug,
-		data: labels.map(d => series[slug][d] ?? null),
-		borderColor: COLOURS[i % COLOURS.length],
-		backgroundColor: COLOURS[i % COLOURS.length],
-		borderDash: i >= COLOURS.length ? [6, 4] : [],
-		borderWidth: 2,
-		pointRadius: labels.length === 1 ? 5 : dense ? 3 : 0,
-		pointHoverRadius: 5,
-		pointBorderColor: "#171717",
-		pointBorderWidth: 2,
-		spanGaps: false,
-		tension: 0
-	}));
+	const datasets = slugs.map((slug, i) => {
+		const data = labels.map(d => series[slug][d] ?? null);
+		return {
+			label: slug,
+			data,
+			borderColor: COLOURS[i % COLOURS.length],
+			backgroundColor: COLOURS[i % COLOURS.length],
+			borderDash: i >= COLOURS.length ? [6, 4] : [],
+			borderWidth: 2,
+			pointRadius: labels.length === 1 ? 5 : dense ? 3 : 0,
+			pointHoverRadius: 5,
+			pointBorderColor: "#171717",
+			pointBorderWidth: 2,
+			// a day with no reading is joined: solid over one missing day, dotted over two or more.
+			// Chart.js asks for each pair of neighbouring days, the missing ones included.
+			spanGaps: true,
+			segment: { borderDash: c => (c.p0.skip || c.p1.skip) && missingRun(data, c.p0.skip ? c.p0DataIndex : c.p1DataIndex) > 1 ? [2, 4] : undefined },
+			tension: 0
+		};
+	});
 	if (chart) chart.destroy();
 	chart = new Chart(document.getElementById("chart"), {
 		type: "line",

@@ -32,7 +32,7 @@ jobs:
           ref: ${{ github.ref }}
 
       # the page's "Live change, 24 hours" row; never stops the health check, and a run that fails
-      # here leaves one hour without a reading. From 12:00 UTC it also records the day when the daily
+      # here leaves one hour without a reading. It also records the day when the daily
       # job has not (GitHub sometimes skips a scheduled run), so no day goes missing.
       - name: Record the hourly install counts
         continue-on-error: true

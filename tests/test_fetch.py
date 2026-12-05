@@ -147,6 +147,9 @@ class HourlyTest(unittest.TestCase):
     def test_writes_only_hourly_csv_for_the_tracked_plugins(self):
         with tempfile.TemporaryDirectory() as root:
             write_plugins(root, "a", "gone")
+            # the day is recorded already, so the catch-up leaves the daily files alone
+            fetch_installs.run(root, fake_fetch({"a": 2}), "2026-10-27")
+            before = read_series(root)
             missing = fetch_installs.record_hour(root, fake_fetch({"a": 3, "big": 900}), at("2026-10-27T10:37:12"))
             self.assertEqual(missing, ["gone"])
             self.assertEqual(read_hourly(root), [
@@ -154,7 +157,7 @@ class HourlyTest(unittest.TestCase):
                 ["2026-10-27T10:37:12Z", "a", "3"],
                 ["2026-10-27T10:37:12Z", "gone", ""],
             ])
-            self.assertEqual(os.listdir(os.path.join(root, "data")), ["hourly.csv"])
+            self.assertEqual(read_series(root), before)
 
     def test_keeps_48_hours_and_drops_older_rows(self):
         with tempfile.TemporaryDirectory() as root:
@@ -182,8 +185,7 @@ class HourlyTest(unittest.TestCase):
             self.assertEqual(read_hourly(root), before)
 
     def test_main_hourly_flag_records_the_hour(self):
-        # main reads the real clock, so from 12:00 UTC the catch-up may add the day's files too;
-        # CatchUpTest pins the clock for those
+        # with no daily recording the catch-up adds the day's files too; CatchUpTest covers those
         original = fetch_installs.fetch_json
         fetch_installs.fetch_json = fake_fetch({"a": 5})
         try:
@@ -202,13 +204,16 @@ def latest_date(root):
 
 
 class CatchUpTest(unittest.TestCase):
-    def test_before_noon_the_hourly_reading_leaves_the_day_alone(self):
+    def test_just_after_midnight_with_no_daily_recording_it_records_the_day(self):
+        # the Dec 2 2026 case: the only runs that day were an hourly one before noon
         with tempfile.TemporaryDirectory() as root:
             write_plugins(root, "a")
-            fetch_installs.record_hour(root, fake_fetch({"a": 3}), at("2026-10-29T11:59:59"))
-            self.assertEqual(os.listdir(os.path.join(root, "data")), ["hourly.csv"])
+            fetch_installs.run(root, fake_fetch({"a": 2}), "2026-10-28")
+            fetch_installs.record_hour(root, fake_fetch({"a": 3}), at("2026-10-29T00:37:00"))
+            self.assertEqual(latest_date(root), "2026-10-29")
+            self.assertEqual(read_series(root)[1:], [["2026-10-28", "a", "2"], ["2026-10-29", "a", "3"]])
 
-    def test_from_noon_with_no_daily_recording_it_records_the_day(self):
+    def test_with_no_daily_recording_it_records_the_day(self):
         with tempfile.TemporaryDirectory() as root:
             write_plugins(root, "a", "gone")
             fetch_installs.record_hour(root, fake_fetch({"a": 3, "big": 900}), at("2026-10-29T12:00:00"))

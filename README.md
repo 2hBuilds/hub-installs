@@ -41,12 +41,14 @@ The hourly availability job (below) also runs `fetch_installs.py --hourly` first
 reads the same two URLs and writes `data/hourly.csv`. A failed hourly reading never
 stops the availability check; that hour simply has no row.
 
-GitHub sometimes skips a scheduled run outright, not only starts it late. So from 12:00 UTC
-an hourly reading also records the day (`installs.csv`, `latest.json`, `all/`) when the daily
-job has not recorded it yet; its commit says "caught up by the hourly run". The daily job
-normally lands by 10:00 UTC, so on an ordinary day the catch-up never fires, and a daily run
-that comes later the same day replaces the caught-up rows. No day goes missing while the
-hourly job runs at least once in the afternoon.
+GitHub starts scheduled runs hours late and sometimes skips them outright. So an hourly
+reading also records the day (`installs.csv`, `latest.json`, `all/`) when the daily job has
+not recorded it yet; its commit says "caught up by the hourly run". A daily run that comes
+later the same day replaces the caught-up rows. No day goes missing while either job runs
+at least once that day (UTC).
+
+The chart joins a day with no reading: a solid line over one missing day, a dotted line over
+two or more.
 
 ## Adding a plugin
 
