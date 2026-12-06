@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-05T11:52:30Z",
+ "checkedAt": "2026-12-06T09:22:22Z",
  "version": "1.13.9",
  "versionSince": "2026-12-01T12:07:39Z",
  "plugins": [
@@ -87,7 +87,7 @@
    "slug": "sailing-shipwright",
    "name": "2h Sailing Shipwright",
    "author": "2hBuilds",
-   "version": "1.0.1",
+   "version": "1.1.0",
    "status": "ok",
    "reason": null,
    "since": "2026-12-05T00:29:18Z",
