@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-08T14:20:19Z",
+ "checkedAt": "2026-12-09T00:23:10Z",
  "version": "1.13.9",
  "versionSince": "2026-12-01T12:07:39Z",
  "plugins": [
@@ -71,6 +71,16 @@
    "status": "ok",
    "reason": null,
    "since": "2026-11-10T20:57:44Z",
+   "warning": null
+  },
+  {
+   "slug": "kill-shot",
+   "name": "2h Kill Shot",
+   "author": "2hBuilds",
+   "version": "0.0.1",
+   "status": "ok",
+   "reason": null,
+   "since": "2026-12-09T00:23:10Z",
    "warning": null
   },
   {
