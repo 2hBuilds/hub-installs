@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-11T03:45:26Z",
+ "checkedAt": "2026-12-11T17:25:56Z",
  "version": "1.13.10",
  "versionSince": "2026-12-09T16:34:52Z",
  "plugins": [
@@ -101,6 +101,16 @@
    "status": "ok",
    "reason": null,
    "since": "2026-12-05T00:29:18Z",
+   "warning": null
+  },
+  {
+   "slug": "shift-walk-always",
+   "name": "2h Shift Walk Always",
+   "author": "2hBuilds",
+   "version": "1.0.0",
+   "status": "ok",
+   "reason": null,
+   "since": "2026-12-11T17:25:56Z",
    "warning": null
   },
   {
