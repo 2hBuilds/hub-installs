@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-10T18:02:57Z",
+ "checkedAt": "2026-12-11T03:45:26Z",
  "version": "1.13.10",
  "versionSince": "2026-12-09T16:34:52Z",
  "plugins": [
@@ -7,7 +7,7 @@
    "slug": "bank-portfolio-tracker",
    "name": "2h Bank Portfolio Tracker",
    "author": "2hBuilds",
-   "version": "1.2.5",
+   "version": "1.3.0",
    "status": "ok",
    "reason": null,
    "since": "2026-09-29T04:30:57Z",
