@@ -14,3 +14,4 @@ chatbox-controller
 npc-chat-text
 sailing-shipwright
 kill-shot
+shift-walk-always
