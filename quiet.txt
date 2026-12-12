@@ -2,3 +2,4 @@
 # logged in data/health-log.csv, but going down opens no issue and the page does not show
 # it. Anything after a # is ignored.
 why-lag  # disabled by RuneLite 2026-11-27; the user will notice its return (2026-12-01)
+shift-walk-always  # removed at the owner's request 2026-12-12 (runelite/plugin-hub#22257, a duplicate of Menu Entry Swapper)
