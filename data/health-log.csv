@@ -25,3 +25,4 @@ time,plugin,from,to,detail
 2026-12-09T00:23:10Z,kill-shot,,ok,version 0.0.1
 2026-12-09T16:34:52Z,runelite,1.13.9,1.13.10,
 2026-12-11T17:25:56Z,shift-walk-always,,ok,version 1.0.0
+2026-12-12T05:16:11Z,shift-walk-always,ok,pending,not in the Plugin Hub manifest for RuneLite 1.13.10 - checking again next run
