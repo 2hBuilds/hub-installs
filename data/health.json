@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-12T05:16:11Z",
+ "checkedAt": "2026-12-12T11:24:27Z",
  "version": "1.13.10",
  "versionSince": "2026-12-09T16:34:52Z",
  "plugins": [
@@ -108,9 +108,9 @@
    "name": "2h Shift Walk Here",
    "author": "2hBuilds",
    "version": "1.0.1",
-   "status": "pending",
-   "reason": "not in the Plugin Hub manifest for RuneLite 1.13.10 - checking again next run",
-   "since": "2026-12-12T05:16:11Z",
+   "status": "missing",
+   "reason": "not in the Plugin Hub manifest for RuneLite 1.13.10",
+   "since": "2026-12-12T11:24:27Z",
    "warning": null,
    "quiet": true
   },
