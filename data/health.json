@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-29T19:13:43Z",
+ "checkedAt": "2026-12-30T02:06:11Z",
  "version": "1.13.10",
  "versionSince": "2026-12-09T16:34:52Z",
  "plugins": [
@@ -97,7 +97,7 @@
    "slug": "level-up-party",
    "name": "2h Level Up Party",
    "author": "2hBuilds",
-   "version": "1.0.0",
+   "version": "1.1.0",
    "status": "ok",
    "reason": null,
    "since": "2026-12-29T19:13:43Z",
