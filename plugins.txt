@@ -15,3 +15,4 @@ npc-chat-text
 sailing-shipwright
 kill-shot
 level-up-party
+slayer-map
